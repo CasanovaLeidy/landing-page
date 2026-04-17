@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interstellar – Landing Page</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────────────────── */
+    :root {
+      --gold:   #c9a84c;
+      --dark:   #060a14;
+      --mid:    #0d1b2e;
+      --light:  #e8dfc8;
+      --accent: #4a9eda;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--light);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ─── NAVBAR ────────────────────────────────────────────── */
+    .navbar {
+      background: rgba(6, 10, 20, 0.85) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+      padding: 1rem 2rem;
+    }
+
+    .navbar-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 4px;
+      color: var(--gold) !important;
+    }
+
+    .nav-link {
+      color: var(--light) !important;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin: 0 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover { color: var(--gold) !important; }
+
+    /* ─── BANNER / HERO ─────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background-image:
+        linear-gradient(to bottom, rgba(6,10,20,0.5) 0%, rgba(6,10,20,0.8) 60%, var(--dark) 100%),
+        url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1800&q=80');
+      background-size: cover;
+      background-position: center top;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 12rem);
+      line-height: 0.9;
+      letter-spacing: 8px;
+      color: #fff;
+      text-shadow: 0 0 80px rgba(201,168,76,0.3);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--light);
+      margin: 1.5rem 0 2.5rem;
+      opacity: 0.7;
+    }
+
+    .btn-trailer {
+      display: inline-block;
+      padding: 1rem 3rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: transparent;
+      transition: background 0.4s, color 0.4s, transform 0.2s, box-shadow 0.4s;
+    }
+
+    .btn-trailer:hover {
+      background: var(--gold);
+      color: var(--dark);
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(201, 168, 76, 0.5);
+    }
+
+    /* ─── SECTION LABEL ─────────────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 3px;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── SINOPSIS ───────────────────────────────────────────── */
+    #sinopsis {
+      background-color: var(--dark);
+      padding: 100px 0;
+    }
+
+    .sinopsis-text {
+      font-size: 1.1rem;
+      line-height: 2;
+      color: rgba(232,223,200,0.8);
+      font-style: italic;
+    }
+
+    .meta-badge {
+      display: inline-block;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      margin: 0.25rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── CAROUSEL ───────────────────────────────────────────── */
+    #galeria {
+      background-color: var(--mid);
+      padding: 100px 0;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      filter: brightness(0.85);
+    }
+
+    .carousel-caption {
+      background: linear-gradient(transparent, rgba(6,10,20,0.9));
+      padding: 2rem;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .carousel-caption h5 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      filter: invert(0.8) sepia(1) saturate(3) hue-rotate(5deg);
+    }
+
+    .carousel-indicators [data-bs-target] {
+      background-color: var(--gold);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: #030508;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 2.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: rgba(232,223,200,0.4);
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ─── SCROLL ANIMATION ───────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR – Barra de navegación fija
+       ═══════════════════════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+
+      <!-- Logo / Marca -->
+      <a class="navbar-brand" href="#">INTERSTELLAR</a>
+
+      <!-- Botón hamburguesa para móviles -->
+      <button class="navbar-toggler border-0" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navMenu"
+              style="filter: invert(1);">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Enlaves de navegación (mínimo 3 requeridos) -->
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sinopsis">Sinopsis</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════
+       HERO – Banner principal con imagen de fondo
+       ═══════════════════════════════════════════════ -->
+  <section id="hero">
+    <p class="hero-tag">Christopher Nolan · 2014</p>
+    <h1 class="hero-title">INTER<br>STELLAR</h1>
+    <p class="hero-subtitle">Más allá del tiempo · Más allá del espacio</p>
+
+    <!-- Botón con hover que enlaza a YouTube -->
+    <a href="https://www.youtube.com/watch?v=zSWdZVtXT7E"
+       target="_blank"
+       class="btn-trailer">
+      ▶ &nbsp; Ver Tráiler
+    </a>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SINOPSIS – Información de la película
+       ═══════════════════════════════════════════════ -->
+  <section id="sinopsis">
+    <div class="container">
+
+      <!-- Bootstrap Grid: una fila con dos columnas -->
+      <div class="row align-items-center g-5">
+
+        <!-- Columna izquierda: texto -->
+        <div class="col-12 col-lg-7 fade-up">
+          <p class="section-label">La historia</p>
+          <h2 class="section-title">Sinopsis</h2>
+          <div class="divider"></div>
+
+          <p class="sinopsis-text">
+            En un futuro cercano, la Tierra está al borde del colapso. Las cosechas
+            fracasan, las tormentas de polvo arrasan los continentes y la humanidad
+            lucha por sobrevivir. Cooper, un ex-piloto convertido en granjero, recibe
+            la misión de liderar un equipo a través de un agujero de gusano descubierto
+            cerca de Saturno, con la esperanza de encontrar un nuevo hogar para la
+            especie humana en otra galaxia.
+          </p>
+          <p class="sinopsis-text mt-3">
+            Una épica exploración del amor, el tiempo y la supervivencia que redefine
+            los límites del cine de ciencia ficción.
+          </p>
+
+          <!-- Badges de datos de la película -->
+          <div class="mt-4">
+            <span class="meta-badge">2014</span>
+            <span class="meta-badge">169 min</span>
+            <span class="meta-badge">Ciencia Ficción</span>
+            <span class="meta-badge">8.7 ★ IMDb</span>
+          </div>
+        </div>
+
+        <!-- Columna derecha: imagen de póster -->
+        <div class="col-12 col-lg-5 fade-up">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg"
+            alt="Poster de Interstellar"
+            class="img-fluid"
+            style="border: 1px solid rgba(201,168,76,0.2); box-shadow: 0 20px 60px rgba(0,0,0,0.6);"
+          />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       GALERÍA – Carrusel de Bootstrap
+       ═══════════════════════════════════════════════ -->
+  <section id="galeria">
+    <div class="container fade-up">
+      <div class="text-center mb-5">
+        <p class="section-label">Imágenes</p>
+        <h2 class="section-title">Galería de la Película</h2>
+        <div class="divider mx-auto"></div>
+      </div>
+
+      <!-- Bootstrap Carousel -->
+      <div id="movieCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <!-- Indicadores (puntos) -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="3"></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner rounded">
+
+          <div class="carousel-item active">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&q=80" alt="Espacio profundo"/>
+            <div class="carousel-caption">
+              <h5>El Agujero de Gusano</h5>
+              <p>Una puerta hacia lo desconocido cerca de Saturno.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200&q=80" alt="Galaxia"/>
+            <div class="carousel-caption">
+              <h5>Más Allá de las Estrellas</h5>
+              <p>Un viaje que trasciende el tiempo y el espacio.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1504333638930-c8787321eee0?w=1200&q=80" alt="Planeta helado"/>
+            <div class="carousel-caption">
+              <h5>Mundos Inexplorados</h5>
+              <p>Planetas con condiciones extremas y posibilidades infinitas.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1200&q=80" alt="Nebulosa"/>
+            <div class="carousel-caption">
+              <h5>El Tesseracto</h5>
+              <p>Donde el amor trasciende las dimensiones del universo.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Controles anterior / siguiente -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#movieCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#movieCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════ -->
+  <footer>
+    <p>© 2025 <span>INTERSTELLAR</span> · Todos los derechos reservados · Christopher Nolan</p>
+    <p style="margin-top:0.5rem;">Proyecto Examen Final — Curso de Java</p>
+  </footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scroll animation: detecta cuando los elementos son visibles -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
